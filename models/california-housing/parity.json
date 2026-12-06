@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "rows": 130,
+  "rtol": 1e-05,
+  "atol_target_units": 1e-06,
+  "max_abs_difference_usd": 0.095367431640625,
+  "example_predictions_usd": [
+    420682.72,
+    331777.33
+  ]
+}

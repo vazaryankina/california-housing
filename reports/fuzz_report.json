@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "seed": 42,
+  "rounds": 500,
+  "model_name": "california-housing",
+  "model_version": "1",
+  "metadata": {
+    "name": "california-housing",
+    "versions": [
+      "1"
+    ],
+    "platform": "numpy_safetensors",
+    "inputs": [
+      {
+        "name": "features",
+        "datatype": "FP32",
+        "shape": [
+          -1,
+          8
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "price_usd",
+        "datatype": "FP64",
+        "shape": [
+          -1,
+          1
+        ]
+      }
+    ]
+  },
+  "counts": {
+    "total": 1059,
+    "passed": 1059,
+    "failed": 0
+  },
+  "http_statuses": {
+    "200": 546,
+    "400": 509,
+    "413": 1,
+    "415": 1,
+    "404": 2
+  },
+  "categories": {
+    "recovery": 28,
+    "boundary": 21,
+    "valid": 500,
+    "invalid": 510
+  },
+  "duration_seconds": 0.975,
+  "failures": []
+}

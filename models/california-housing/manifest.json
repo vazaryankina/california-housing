@@ -1,0 +1,27 @@
+{
+  "repo": "shalev396/california-housing",
+  "revision": "3b04cdba5f8f9433bb135dfc3be2ef5c64ff5179",
+  "weights_sha256": "9ba86a3eca5919bd6355f6ba81ce720fe507cf48eebcd77095da4d0e37ca0938",
+  "source_scaler_sha256": "c852a26aa5d11bd18dcdaa3c339888d409f53e9b579130764f7bbc022a02f387",
+  "scaler_json_sha256": "e7580b3c0bc0b2a23e2246e2940ce338f520c61d6b41244528b4f80a1bd75a70",
+  "config_sha256": "54123721e71f830ecf3891fcaffd85c68cf06e68fa66b5b4bb8179924093cf30",
+  "preparation_versions": {
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "joblib": "1.5.3",
+    "torch": "2.10.0",
+    "safetensors": "0.7.0"
+  },
+  "upstream_versions": {
+    "huggingface_hub": "1.32.0",
+    "joblib": "1.6.0",
+    "numpy": "2.5.3",
+    "safetensors": "0.8.0",
+    "sklearn": "1.9.1",
+    "torch": "2.14.0+cpu",
+    "xgboost": "3.4.1"
+  },
+  "load_warnings": [
+    "Trying to unpickle estimator StandardScaler from version 1.9.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations"
+  ]
+}

@@ -1,0 +1,6 @@
+-r requirements-runtime.txt
+joblib==1.5.3
+scikit-learn==1.8.0
+pytest==9.0.2
+
+httpx==0.28.1

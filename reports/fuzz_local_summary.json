@@ -1,0 +1,677 @@
+{
+  "environment": "User MacBook, local Uvicorn, original weights; sequential HTTP tests",
+  "source": "User-supplied terminal output",
+  "runs": 12,
+  "unique_seeds": 10,
+  "counts": {
+    "total": 22908,
+    "passed": 22908,
+    "failed": 0
+  },
+  "categories": {
+    "recovery": 536,
+    "boundary": 252,
+    "valid": 11000,
+    "invalid": 11120
+  },
+  "http_statuses": {
+    "200": 11752,
+    "400": 11108,
+    "413": 12,
+    "415": 12,
+    "404": 24
+  },
+  "duration_seconds": 20.408,
+  "recovery_check_passed": true,
+  "experiments": [
+    {
+      "passed": true,
+      "seed": 42,
+      "rounds": 500,
+      "model_name": "california-housing",
+      "model_version": "1",
+      "metadata": {
+        "name": "california-housing",
+        "versions": [
+          "1"
+        ],
+        "platform": "numpy_safetensors",
+        "inputs": [
+          {
+            "name": "features",
+            "datatype": "FP32",
+            "shape": [
+              -1,
+              8
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "price_usd",
+            "datatype": "FP64",
+            "shape": [
+              -1,
+              1
+            ]
+          }
+        ]
+      },
+      "counts": {
+        "total": 1059,
+        "passed": 1059,
+        "failed": 0
+      },
+      "http_statuses": {
+        "200": 546,
+        "400": 509,
+        "413": 1,
+        "415": 1,
+        "404": 2
+      },
+      "categories": {
+        "recovery": 28,
+        "boundary": 21,
+        "valid": 500,
+        "invalid": 510
+      },
+      "duration_seconds": 0.975,
+      "failures": []
+    },
+    {
+      "passed": true,
+      "seed": 2026,
+      "rounds": 500,
+      "model_name": "california-housing",
+      "model_version": "1",
+      "metadata": {
+        "name": "california-housing",
+        "versions": [
+          "1"
+        ],
+        "platform": "numpy_safetensors",
+        "inputs": [
+          {
+            "name": "features",
+            "datatype": "FP32",
+            "shape": [
+              -1,
+              8
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "price_usd",
+            "datatype": "FP64",
+            "shape": [
+              -1,
+              1
+            ]
+          }
+        ]
+      },
+      "counts": {
+        "total": 1059,
+        "passed": 1059,
+        "failed": 0
+      },
+      "http_statuses": {
+        "200": 546,
+        "400": 509,
+        "413": 1,
+        "415": 1,
+        "404": 2
+      },
+      "categories": {
+        "recovery": 28,
+        "boundary": 21,
+        "valid": 500,
+        "invalid": 510
+      },
+      "duration_seconds": 0.994,
+      "failures": []
+    },
+    {
+      "passed": true,
+      "seed": 42,
+      "rounds": 1000,
+      "model_name": "california-housing",
+      "model_version": "1",
+      "metadata": {
+        "name": "california-housing",
+        "versions": [
+          "1"
+        ],
+        "platform": "numpy_safetensors",
+        "inputs": [
+          {
+            "name": "features",
+            "datatype": "FP32",
+            "shape": [
+              -1,
+              8
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "price_usd",
+            "datatype": "FP64",
+            "shape": [
+              -1,
+              1
+            ]
+          }
+        ]
+      },
+      "counts": {
+        "total": 2079,
+        "passed": 2079,
+        "failed": 0
+      },
+      "http_statuses": {
+        "200": 1066,
+        "400": 1009,
+        "413": 1,
+        "415": 1,
+        "404": 2
+      },
+      "categories": {
+        "recovery": 48,
+        "boundary": 21,
+        "valid": 1000,
+        "invalid": 1010
+      },
+      "duration_seconds": 1.828,
+      "failures": []
+    },
+    {
+      "passed": true,
+      "seed": 100,
+      "rounds": 1000,
+      "model_name": "california-housing",
+      "model_version": "1",
+      "metadata": {
+        "name": "california-housing",
+        "versions": [
+          "1"
+        ],
+        "platform": "numpy_safetensors",
+        "inputs": [
+          {
+            "name": "features",
+            "datatype": "FP32",
+            "shape": [
+              -1,
+              8
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "price_usd",
+            "datatype": "FP64",
+            "shape": [
+              -1,
+              1
+            ]
+          }
+        ]
+      },
+      "counts": {
+        "total": 2079,
+        "passed": 2079,
+        "failed": 0
+      },
+      "http_statuses": {
+        "200": 1066,
+        "400": 1009,
+        "413": 1,
+        "415": 1,
+        "404": 2
+      },
+      "categories": {
+        "recovery": 48,
+        "boundary": 21,
+        "valid": 1000,
+        "invalid": 1010
+      },
+      "duration_seconds": 1.912,
+      "failures": []
+    },
+    {
+      "passed": true,
+      "seed": 123,
+      "rounds": 1000,
+      "model_name": "california-housing",
+      "model_version": "1",
+      "metadata": {
+        "name": "california-housing",
+        "versions": [
+          "1"
+        ],
+        "platform": "numpy_safetensors",
+        "inputs": [
+          {
+            "name": "features",
+            "datatype": "FP32",
+            "shape": [
+              -1,
+              8
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "price_usd",
+            "datatype": "FP64",
+            "shape": [
+              -1,
+              1
+            ]
+          }
+        ]
+      },
+      "counts": {
+        "total": 2079,
+        "passed": 2079,
+        "failed": 0
+      },
+      "http_statuses": {
+        "200": 1066,
+        "400": 1009,
+        "413": 1,
+        "415": 1,
+        "404": 2
+      },
+      "categories": {
+        "recovery": 48,
+        "boundary": 21,
+        "valid": 1000,
+        "invalid": 1010
+      },
+      "duration_seconds": 1.853,
+      "failures": []
+    },
+    {
+      "passed": true,
+      "seed": 256,
+      "rounds": 1000,
+      "model_name": "california-housing",
+      "model_version": "1",
+      "metadata": {
+        "name": "california-housing",
+        "versions": [
+          "1"
+        ],
+        "platform": "numpy_safetensors",
+        "inputs": [
+          {
+            "name": "features",
+            "datatype": "FP32",
+            "shape": [
+              -1,
+              8
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "price_usd",
+            "datatype": "FP64",
+            "shape": [
+              -1,
+              1
+            ]
+          }
+        ]
+      },
+      "counts": {
+        "total": 2079,
+        "passed": 2079,
+        "failed": 0
+      },
+      "http_statuses": {
+        "200": 1066,
+        "400": 1009,
+        "413": 1,
+        "415": 1,
+        "404": 2
+      },
+      "categories": {
+        "recovery": 48,
+        "boundary": 21,
+        "valid": 1000,
+        "invalid": 1010
+      },
+      "duration_seconds": 1.806,
+      "failures": []
+    },
+    {
+      "passed": true,
+      "seed": 512,
+      "rounds": 1000,
+      "model_name": "california-housing",
+      "model_version": "1",
+      "metadata": {
+        "name": "california-housing",
+        "versions": [
+          "1"
+        ],
+        "platform": "numpy_safetensors",
+        "inputs": [
+          {
+            "name": "features",
+            "datatype": "FP32",
+            "shape": [
+              -1,
+              8
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "price_usd",
+            "datatype": "FP64",
+            "shape": [
+              -1,
+              1
+            ]
+          }
+        ]
+      },
+      "counts": {
+        "total": 2079,
+        "passed": 2079,
+        "failed": 0
+      },
+      "http_statuses": {
+        "200": 1066,
+        "400": 1009,
+        "413": 1,
+        "415": 1,
+        "404": 2
+      },
+      "categories": {
+        "recovery": 48,
+        "boundary": 21,
+        "valid": 1000,
+        "invalid": 1010
+      },
+      "duration_seconds": 1.812,
+      "failures": []
+    },
+    {
+      "passed": true,
+      "seed": 777,
+      "rounds": 1000,
+      "model_name": "california-housing",
+      "model_version": "1",
+      "metadata": {
+        "name": "california-housing",
+        "versions": [
+          "1"
+        ],
+        "platform": "numpy_safetensors",
+        "inputs": [
+          {
+            "name": "features",
+            "datatype": "FP32",
+            "shape": [
+              -1,
+              8
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "price_usd",
+            "datatype": "FP64",
+            "shape": [
+              -1,
+              1
+            ]
+          }
+        ]
+      },
+      "counts": {
+        "total": 2079,
+        "passed": 2079,
+        "failed": 0
+      },
+      "http_statuses": {
+        "200": 1066,
+        "400": 1009,
+        "413": 1,
+        "415": 1,
+        "404": 2
+      },
+      "categories": {
+        "recovery": 48,
+        "boundary": 21,
+        "valid": 1000,
+        "invalid": 1010
+      },
+      "duration_seconds": 1.878,
+      "failures": []
+    },
+    {
+      "passed": true,
+      "seed": 1024,
+      "rounds": 1000,
+      "model_name": "california-housing",
+      "model_version": "1",
+      "metadata": {
+        "name": "california-housing",
+        "versions": [
+          "1"
+        ],
+        "platform": "numpy_safetensors",
+        "inputs": [
+          {
+            "name": "features",
+            "datatype": "FP32",
+            "shape": [
+              -1,
+              8
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "price_usd",
+            "datatype": "FP64",
+            "shape": [
+              -1,
+              1
+            ]
+          }
+        ]
+      },
+      "counts": {
+        "total": 2079,
+        "passed": 2079,
+        "failed": 0
+      },
+      "http_statuses": {
+        "200": 1066,
+        "400": 1009,
+        "413": 1,
+        "415": 1,
+        "404": 2
+      },
+      "categories": {
+        "recovery": 48,
+        "boundary": 21,
+        "valid": 1000,
+        "invalid": 1010
+      },
+      "duration_seconds": 1.895,
+      "failures": []
+    },
+    {
+      "passed": true,
+      "seed": 2026,
+      "rounds": 1000,
+      "model_name": "california-housing",
+      "model_version": "1",
+      "metadata": {
+        "name": "california-housing",
+        "versions": [
+          "1"
+        ],
+        "platform": "numpy_safetensors",
+        "inputs": [
+          {
+            "name": "features",
+            "datatype": "FP32",
+            "shape": [
+              -1,
+              8
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "price_usd",
+            "datatype": "FP64",
+            "shape": [
+              -1,
+              1
+            ]
+          }
+        ]
+      },
+      "counts": {
+        "total": 2079,
+        "passed": 2079,
+        "failed": 0
+      },
+      "http_statuses": {
+        "200": 1066,
+        "400": 1009,
+        "413": 1,
+        "415": 1,
+        "404": 2
+      },
+      "categories": {
+        "recovery": 48,
+        "boundary": 21,
+        "valid": 1000,
+        "invalid": 1010
+      },
+      "duration_seconds": 1.815,
+      "failures": []
+    },
+    {
+      "passed": true,
+      "seed": 4096,
+      "rounds": 1000,
+      "model_name": "california-housing",
+      "model_version": "1",
+      "metadata": {
+        "name": "california-housing",
+        "versions": [
+          "1"
+        ],
+        "platform": "numpy_safetensors",
+        "inputs": [
+          {
+            "name": "features",
+            "datatype": "FP32",
+            "shape": [
+              -1,
+              8
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "price_usd",
+            "datatype": "FP64",
+            "shape": [
+              -1,
+              1
+            ]
+          }
+        ]
+      },
+      "counts": {
+        "total": 2079,
+        "passed": 2079,
+        "failed": 0
+      },
+      "http_statuses": {
+        "200": 1066,
+        "400": 1009,
+        "413": 1,
+        "415": 1,
+        "404": 2
+      },
+      "categories": {
+        "recovery": 48,
+        "boundary": 21,
+        "valid": 1000,
+        "invalid": 1010
+      },
+      "duration_seconds": 1.81,
+      "failures": []
+    },
+    {
+      "passed": true,
+      "seed": 9999,
+      "rounds": 1000,
+      "model_name": "california-housing",
+      "model_version": "1",
+      "metadata": {
+        "name": "california-housing",
+        "versions": [
+          "1"
+        ],
+        "platform": "numpy_safetensors",
+        "inputs": [
+          {
+            "name": "features",
+            "datatype": "FP32",
+            "shape": [
+              -1,
+              8
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "name": "price_usd",
+            "datatype": "FP64",
+            "shape": [
+              -1,
+              1
+            ]
+          }
+        ]
+      },
+      "counts": {
+        "total": 2079,
+        "passed": 2079,
+        "failed": 0
+      },
+      "http_statuses": {
+        "200": 1066,
+        "400": 1009,
+        "413": 1,
+        "415": 1,
+        "404": 2
+      },
+      "categories": {
+        "recovery": 48,
+        "boundary": 21,
+        "valid": 1000,
+        "invalid": 1010
+      },
+      "duration_seconds": 1.83,
+      "failures": []
+    }
+  ],
+  "caveat": "The initial 500-round runs and later 1000-round runs reuse seeds 42 and 2026; checks are not all unique. No concurrent performance claims."
+}

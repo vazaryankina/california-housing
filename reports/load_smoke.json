@@ -1,0 +1,193 @@
+{
+  "started_utc": "2026-12-06T13:14:31.437450+00:00",
+  "target": "http://127.0.0.1:8001",
+  "mode": "closed_loop_single_row",
+  "container_before": {
+    "id": "dc33ab8c57264de511b133faa69d8b9715e456d2eea2c745d51b834e8f313dd4",
+    "image": "sha256:98e9e55a0f6345c3b20aaaead886619b6961588494f20e80cf961d2911e23cba",
+    "running": true,
+    "health": "healthy",
+    "oom": false,
+    "started_at": "2026-12-06T12:57:37.1782513Z",
+    "restarts": 0,
+    "nano_cpus": 4000000000,
+    "memory_limit_bytes": 4294967296
+  },
+  "phases": [
+    {
+      "label": "clients-1",
+      "clients": 1,
+      "planned_seconds": 10,
+      "elapsed_seconds": 10.002,
+      "attempts": 3965,
+      "valid_predictions": 3965,
+      "controlled_503": 0,
+      "unexpected": 0,
+      "success_percent": 100.0,
+      "attempts_rps": 396.43,
+      "successful_rps": 396.43,
+      "statuses": {
+        "200": 3965,
+        "valid_200": 3965
+      },
+      "latency_all": {
+        "mean_ms": 2.5,
+        "p50_ms": 2.317,
+        "p95_ms": 3.983,
+        "p99_ms": 5.412,
+        "max_ms": 12.092
+      },
+      "latency_success": {
+        "mean_ms": 2.5,
+        "p50_ms": 2.317,
+        "p95_ms": 3.983,
+        "p99_ms": 5.412,
+        "max_ms": 12.092
+      },
+      "health_ok": true,
+      "recovery_ok": true,
+      "stats_complete": true,
+      "samples": [
+        {
+          "elapsed_s": 0.0,
+          "live": true,
+          "live_ms": 2.366,
+          "ready": true,
+          "ready_ms": 2.85,
+          "cpu_percent": "46.66%",
+          "memory_usage": "71.53MiB / 4GiB",
+          "memory_percent": "1.75%",
+          "pids": "2"
+        },
+        {
+          "elapsed_s": 3.038,
+          "live": true,
+          "live_ms": 1.589,
+          "ready": true,
+          "ready_ms": 1.606,
+          "cpu_percent": "50.33%",
+          "memory_usage": "70.91MiB / 4GiB",
+          "memory_percent": "1.73%",
+          "pids": "2"
+        },
+        {
+          "elapsed_s": 6.075,
+          "live": true,
+          "live_ms": 1.632,
+          "ready": true,
+          "ready_ms": 1.971,
+          "cpu_percent": "47.55%",
+          "memory_usage": "71.38MiB / 4GiB",
+          "memory_percent": "1.74%",
+          "pids": "2"
+        },
+        {
+          "elapsed_s": 9.109,
+          "live": true,
+          "live_ms": 3.225,
+          "ready": true,
+          "ready_ms": 3.973,
+          "cpu_percent": "76.05%",
+          "memory_usage": "89.12MiB / 4GiB",
+          "memory_percent": "2.18%",
+          "pids": "3"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "label": "clients-5",
+      "clients": 5,
+      "planned_seconds": 10,
+      "elapsed_seconds": 10.002,
+      "attempts": 10247,
+      "valid_predictions": 10247,
+      "controlled_503": 0,
+      "unexpected": 0,
+      "success_percent": 100.0,
+      "attempts_rps": 1024.49,
+      "successful_rps": 1024.49,
+      "statuses": {
+        "200": 10247,
+        "valid_200": 10247
+      },
+      "latency_all": {
+        "mean_ms": 4.865,
+        "p50_ms": 4.483,
+        "p95_ms": 8.169,
+        "p99_ms": 11.157,
+        "max_ms": 28.536
+      },
+      "latency_success": {
+        "mean_ms": 4.865,
+        "p50_ms": 4.483,
+        "p95_ms": 8.169,
+        "p99_ms": 11.157,
+        "max_ms": 28.536
+      },
+      "health_ok": true,
+      "recovery_ok": true,
+      "stats_complete": true,
+      "samples": [
+        {
+          "elapsed_s": 0.0,
+          "live": true,
+          "live_ms": 5.182,
+          "ready": true,
+          "ready_ms": 3.133,
+          "cpu_percent": "101.43%",
+          "memory_usage": "71.3MiB / 4GiB",
+          "memory_percent": "1.74%",
+          "pids": "6"
+        },
+        {
+          "elapsed_s": 3.036,
+          "live": true,
+          "live_ms": 3.152,
+          "ready": true,
+          "ready_ms": 3.852,
+          "cpu_percent": "101.99%",
+          "memory_usage": "71.79MiB / 4GiB",
+          "memory_percent": "1.75%",
+          "pids": "6"
+        },
+        {
+          "elapsed_s": 6.07,
+          "live": true,
+          "live_ms": 3.61,
+          "ready": true,
+          "ready_ms": 4.601,
+          "cpu_percent": "103.13%",
+          "memory_usage": "70.93MiB / 4GiB",
+          "memory_percent": "1.73%",
+          "pids": "6"
+        },
+        {
+          "elapsed_s": 9.112,
+          "live": true,
+          "live_ms": 4.175,
+          "ready": true,
+          "ready_ms": 3.671,
+          "cpu_percent": "0.37%",
+          "memory_usage": "71.25MiB / 4GiB",
+          "memory_percent": "1.74%",
+          "pids": "6"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "container_after": {
+    "id": "dc33ab8c57264de511b133faa69d8b9715e456d2eea2c745d51b834e8f313dd4",
+    "image": "sha256:98e9e55a0f6345c3b20aaaead886619b6961588494f20e80cf961d2911e23cba",
+    "running": true,
+    "health": "healthy",
+    "oom": false,
+    "started_at": "2026-12-06T12:57:37.1782513Z",
+    "restarts": 0,
+    "nano_cpus": 4000000000,
+    "memory_limit_bytes": 4294967296
+  },
+  "container_unchanged": true
+}

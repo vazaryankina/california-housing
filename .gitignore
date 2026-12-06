@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.joblib
+*.pkl
+*.pickle
+# Only the prepared, verified runtime bundle is versioned.
+models/*
+!models/.gitkeep
+!models/california-housing/
+models/california-housing/*
+!models/california-housing/model.safetensors
+!models/california-housing/scaler.json
+!models/california-housing/manifest.json
+!models/california-housing/config.json
+!models/california-housing/LICENSE
+!models/california-housing/parity.json
+ci-reports/

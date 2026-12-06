@@ -1,0 +1,14 @@
+# Deny by default: only the serving code and verified artifacts enter the context.
+**
+!Dockerfile
+!requirements-container.txt
+!app/
+!app/*.py
+!models/
+!models/california-housing/
+!models/california-housing/model.safetensors
+!models/california-housing/scaler.json
+!models/california-housing/manifest.json
+!models/california-housing/config.json
+!models/california-housing/LICENSE
+!models/california-housing/parity.json

@@ -1,0 +1,59 @@
+{
+  "passed": false,
+  "seed": 1024,
+  "rounds": 1000,
+  "model_name": "california-housing",
+  "model_version": "1",
+  "metadata": {
+    "name": "california-housing",
+    "versions": [
+      "1"
+    ],
+    "platform": "numpy_safetensors",
+    "inputs": [
+      {
+        "name": "features",
+        "datatype": "FP32",
+        "shape": [
+          -1,
+          8
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "name": "price_usd",
+        "datatype": "FP64",
+        "shape": [
+          -1,
+          1
+        ]
+      }
+    ]
+  },
+  "counts": {
+    "total": 2079,
+    "passed": 2078,
+    "failed": 1
+  },
+  "http_statuses": {
+    "200": 1066,
+    "400": 1009,
+    "413": 1,
+    "415": 1,
+    "404": 2
+  },
+  "categories": {
+    "recovery": 48,
+    "boundary": 21,
+    "valid": 1000,
+    "invalid": 1010
+  },
+  "duration_seconds": 4.176,
+  "failures": [
+    {
+      "case": "random-282",
+      "detail": "\nNot equal to tolerance rtol=1e-05, atol=0.01\n\nMismatched elements: 1 / 8 (12.5%)\nMax absolute difference among violations: 0.02\nMax relative difference among violations: 3.42547871e-05\n ACTUAL: array([5.466529e+05, 9.513003e+05, 5.838400e+02, 2.958165e+05,\n       4.759321e+05, 1.882045e+05, 4.700197e+05, 1.626943e+05])\n DESIRED: array([5.466529e+05, 9.513003e+05, 5.838600e+02, 2.958165e+05,\n       4.759321e+05, 1.882045e+05, 4.700197e+05, 1.626943e+05])"
+    }
+  ]
+}

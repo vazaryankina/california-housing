@@ -1,0 +1,8 @@
+label,clients,elapsed_seconds,attempts,valid_predictions,controlled_503,unexpected,success_percent,attempts_rps,successful_rps,p50_ms,p95_ms,p99_ms,health_ok,recovery_ok,stats_complete,passed
+clients-1,1,60.002,25798,25798,0,0,100.0,429.95,429.95,2.226,3.398,4.778,True,True,True,True
+clients-5,5,60.003,60506,60506,0,0,100.0,1008.38,1008.38,4.556,8.358,11.694,True,True,True,True
+clients-10,10,60.012,37804,37804,0,0,100.0,629.94,629.94,8.109,51.2,172.539,True,True,True,True
+clients-25,25,60.054,28248,28238,10,0,99.9646,470.38,470.21,31.994,163.501,262.335,True,True,True,True
+clients-50,50,60.096,24533,24496,37,0,99.8492,408.23,407.61,82.355,356.714,591.82,True,True,True,True
+clients-100,100,60.255,20478,20392,86,0,99.58,339.86,338.43,196.379,844.337,1540.421,True,True,True,True
+clients-200,200,60.546,16067,15878,189,0,98.8237,265.37,262.25,487.598,2261.244,4803.971,True,True,True,True

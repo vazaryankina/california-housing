@@ -1,0 +1,6 @@
+batch,clients,elapsed_seconds,attempts,successful_requests,successful_rows,controlled_503,unexpected,success_percent,successful_rps,rows_per_second,p50_ms,p95_ms,p99_ms,health_ok,recovery_ok,stats_complete,passed
+1,5,30.006,30951,30951,30951,0,0,100.0,1031.49,1031.49,4.491,8.041,10.895,True,True,True,True
+16,5,30.008,21271,21271,340336,0,0,100.0,708.85,11341.6,6.749,11.04,13.815,True,True,True,True
+64,5,30.004,15645,15645,1001280,0,0,100.0,521.43,33371.74,9.318,14.263,17.411,True,True,True,True
+128,5,30.005,13135,13135,1681280,0,0,100.0,437.75,56032.43,11.152,16.639,20.623,True,True,True,True
+256,5,30.005,10143,10143,2596608,0,0,100.0,338.04,86539.16,14.498,20.996,24.684,True,True,True,True
