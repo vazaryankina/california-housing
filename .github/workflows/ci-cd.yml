@@ -48,7 +48,7 @@ jobs:
           test "$size" -lt 1000000000
       - name: Run restricted container and wait for readiness
         run: |
-          docker run -d --name housing-dz1 --cpus=4 --memory=4g \
+          docker run -d --name housing-dz1 --cpus=2 --memory=4g \
             --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m \
             --cap-drop=ALL --security-opt=no-new-privileges \
             -p 127.0.0.1:8001:8000 california-housing:ci
