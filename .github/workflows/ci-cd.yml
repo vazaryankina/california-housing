@@ -13,8 +13,17 @@ permissions:
 
 jobs:
   test-build:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    name: test-build (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    timeout-minutes: 25
     env:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
@@ -35,14 +44,15 @@ jobs:
           python -m scripts.smoke
       - name: Run unit and API tests
         run: python -m pytest -q
-      - name: Build Linux AMD64 image
+      - name: Build native Linux image
         run: |
-          docker build --platform linux/amd64 \
+          docker build --platform linux/${{ matrix.arch }} \
             --label "org.opencontainers.image.source=${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}" \
             --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
             -t california-housing:ci .
           mkdir -p ci-reports
           docker image inspect california-housing:ci > ci-reports/image-inspect.json
+          test "$(docker image inspect california-housing:ci --format '{{.Os}}/{{.Architecture}}')" = "linux/${{ matrix.arch }}"
           size=$(docker image inspect california-housing:ci --format '{{.Size}}')
           echo "Local image size: $size bytes"
           test "$size" -lt 1000000000
@@ -76,7 +86,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: github.ref_type == 'tag'
         with:
-          name: tested-release-image
+          name: tested-release-image-${{ matrix.arch }}
           path: |
             release-image.tar.gz
             release-image-id.txt
@@ -91,7 +101,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ci-reports
+          name: ci-reports-${{ matrix.arch }}
           path: ci-reports/
           retention-days: 14
 
@@ -106,12 +116,9 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: tested-release-image
-      - name: Load and verify tested image
-        run: |
-          docker load -i release-image.tar.gz
-          test "$(docker image inspect california-housing:ci --format '{{.Id}}')" = "$(cat release-image-id.txt)"
-      - name: Publish version and commit tags to GHCR
+          pattern: tested-release-image-*
+          path: release-images
+      - name: Publish tested platform images and combined manifest
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -121,15 +128,28 @@ jobs:
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           trap 'docker logout ghcr.io' EXIT
-          docker tag california-housing:ci "$image:$version"
-          docker tag california-housing:ci "$image:sha-$GITHUB_SHA"
-          docker push "$image:$version"
-          docker push "$image:sha-$GITHUB_SHA"
-          docker buildx imagetools inspect "$image:$version"
-          docker buildx imagetools inspect --raw "$image:$version" > registry-manifest.json
-          python3 -c 'import json; d=json.load(open("registry-manifest.json")); size=d["config"]["size"]+sum(x["size"] for x in d["layers"]); print(f"Registry compressed image size: {size} bytes"); assert size < 1_000_000_000'
+          mkdir -p registry-reports
+          refs=()
+          for arch in amd64 arm64; do
+            dir="release-images/tested-release-image-$arch"
+            docker load -i "$dir/release-image.tar.gz"
+            test "$(docker image inspect california-housing:ci --format '{{.Id}}')" = "$(cat "$dir/release-image-id.txt")"
+            test "$(docker image inspect california-housing:ci --format '{{.Os}}/{{.Architecture}}')" = "linux/$arch"
+            platform_tag="$image:$version-$arch"
+            docker tag california-housing:ci "$platform_tag"
+            docker push --platform "linux/$arch" "$platform_tag"
+            docker buildx imagetools inspect --raw "$platform_tag" > "registry-reports/$arch.json"
+            python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); size=d["config"]["size"]+sum(x["size"] for x in d["layers"]); print(f"Registry compressed size: {size} bytes"); assert size < 1_000_000_000' "registry-reports/$arch.json"
+            digest=$(docker buildx imagetools inspect "$platform_tag" | awk '$1 == "Digest:" {print $2; exit}')
+            [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+            refs+=("$image@$digest")
+          done
+          docker buildx imagetools create --tag "$image:$version" --tag "$image:sha-$GITHUB_SHA" "${refs[@]}"
+          docker buildx imagetools inspect "$image:$version" | tee registry-reports/manifest.txt
+          docker buildx imagetools inspect --raw "$image:$version" > registry-reports/manifest.json
+          python3 -c 'import json; d=json.load(open("registry-reports/manifest.json")); p={(x["platform"]["os"],x["platform"]["architecture"]) for x in d["manifests"]}; assert p == {("linux","amd64"),("linux","arm64")}, p; print(p)'
       - uses: actions/upload-artifact@v4
         with:
           name: registry-manifest
-          path: registry-manifest.json
+          path: registry-reports/
           retention-days: 14
