@@ -62,7 +62,7 @@ spec:
               readOnly: true
       containers:
         - name: inference
-          image: ghcr.io/vazaryankina/california-housing:1.1.0@sha256:59c7a34b6387ac4532cb583b1e5ba4870bb064bef05ff4136e49d98373cfcd25
+          image: ghcr.io/vazaryankina/california-housing:1.3.0@sha256:bc800f1fac5c301f5c624b42803e115031938434a0b04fda419b9c603e7dee49
           imagePullPolicy: IfNotPresent
           env:
             - name: MODEL_NAME
@@ -75,6 +75,25 @@ spec:
                 configMapKeyRef:
                   name: inference-config
                   key: MODEL_PATH
+            - name: DB_HOST
+              value: "feature-db"
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_NAME
+              valueFrom:
+                secretKeyRef:
+                  name: inference-db
+                  key: database
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: inference-db
+                  key: username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: inference-db
+                  key: password
           ports:
             - name: http
               containerPort: 8000
