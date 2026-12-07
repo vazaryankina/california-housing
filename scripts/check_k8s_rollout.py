@@ -1,16 +1,17 @@
 import json
 import subprocess
+import sys
 
 BASE = ["kubectl", "--context=mlops", "-n", "mlops-dev"]
 
 IMAGE_V1 = (
-    "ghcr.io/vazaryankina/california-housing:1.1.0"
-    "@sha256:59c7a34b6387ac4532cb583b1e5ba4870bb064bef05ff4136e49d98373cfcd25"
+    "ghcr.io/vazaryankina/california-housing:1.3.0"
+    "@sha256:bc800f1fac5c301f5c624b42803e115031938434a0b04fda419b9c603e7dee49"
 )
 
 IMAGE_V2 = (
-    "ghcr.io/vazaryankina/california-housing:1.2.0"
-    "@sha256:f0b01567fa4a6b091c802415a5fdae3f49ba533dbd4bba6a18345a5f0a291bc2"
+    "ghcr.io/vazaryankina/california-housing:1.4.0"
+    "@sha256:8f2ebffc8b1fe0690da16a89ca9cddec368a13538e6a8ebabbe0ab01c20a6f52"
 )
 
 
@@ -86,6 +87,11 @@ def check_version(expected_version, expected_image):
         print(name, "MODEL_VERSION:", metadata["versions"], flush=True)
 
     print(f"PASS: both replicas serve version {expected_version}", flush=True)
+
+    subprocess.run(
+        [sys.executable, "-m", "scripts.check_k8s_db"],
+        check=True,
+    )
 
 
 print("\n=== BASELINE ===", flush=True)
