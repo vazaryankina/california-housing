@@ -1,0 +1,28 @@
+transport: http
+port: 8000
+request: examples/request.json
+
+rollout:
+  image: ghcr.io/vazaryankina/california-housing:1.4.0@sha256:8f2ebffc8b1fe0690da16a89ca9cddec368a13538e6a8ebabbe0ab01c20a6f52
+  initial_version: "1"
+  updated_version: "2"
+
+hpa:
+  min_replicas: 2
+  max_replicas: 3
+  target_cpu_utilization: 60
+
+db:
+  secret: inference-db
+  service: feature-db
+  port: 5432
+  database: features
+  username_key: username
+  password_key: password
+  database_key: database
+  request: examples/request_db.json
+  table: housing_features
+  feature_id: housing-001
+  feature_column: medinc
+  initial_value: 3.0
+  updated_value: 8.0
