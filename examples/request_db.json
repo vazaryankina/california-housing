@@ -1,0 +1,5 @@
+{
+  "id": "housing-db-demo",
+  "parameters": {"feature_id": "housing-001"},
+  "inputs": [{"name": "features", "datatype": "FP32", "shape": [1, 8], "data": [0, 41, 6.98, 1.02, 322, 2.56, 37.88, -122.23]}]
+}

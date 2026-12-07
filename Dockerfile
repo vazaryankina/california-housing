@@ -4,7 +4,7 @@ WORKDIR /app
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 \
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
     VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1 \
-    MODEL_NAME=california-housing MODEL_VERSION=2 \
+    MODEL_NAME=california-housing MODEL_VERSION=1 \
     MODEL_PATH=/app/models/california-housing MAX_INFLIGHT=16
 COPY requirements-container.txt ./
 RUN python -m pip install --no-cache-dir --only-binary=:all: -r requirements-container.txt \

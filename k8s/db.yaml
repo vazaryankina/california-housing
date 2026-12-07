@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: feature-db
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: feature-db
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: feature-db
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: postgres
+          image: postgres:17.12-bookworm
+          ports:
+            - name: postgres
+              containerPort: 5432
+
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: inference-db
+                  key: username
+
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: inference-db
+                  key: password
+
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: inference-db
+                  key: database
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+
+          readinessProbe:
+            exec:
+              command:
+                - sh
+                - -c
+                - 'pg_isready -h 127.0.0.1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+            initialDelaySeconds: 5
+            periodSeconds: 5
+
+          volumeMounts:
+            - name: db-data
+              mountPath: /var/lib/postgresql/data
+            - name: db-init
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
+
+      volumes:
+        - name: db-data
+          emptyDir: {}
+        - name: db-init
+          configMap:
+            name: feature-db-init
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: feature-db
+spec:
+  type: ClusterIP
+  selector:
+    app: feature-db
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: postgres

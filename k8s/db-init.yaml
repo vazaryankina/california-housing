@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: feature-db-init
+data:
+  init.sql: |
+    CREATE TABLE IF NOT EXISTS housing_features (
+        feature_id TEXT PRIMARY KEY,
+        medinc DOUBLE PRECISION NOT NULL
+    );
+
+    INSERT INTO housing_features (feature_id, medinc)
+    VALUES
+        ('housing-001', 3.0),
+        ('housing-002', 8.0)
+    ON CONFLICT (feature_id) DO NOTHING;

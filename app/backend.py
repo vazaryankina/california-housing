@@ -6,6 +6,7 @@ import json
 import logging
 import math
 import os
+import re
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -22,6 +23,7 @@ from starlette.concurrency import run_in_threadpool
 from starlette.exceptions import HTTPException
 from starlette.requests import ClientDisconnect
 from app.model import HousingModel, MAX_BATCH
+from app.feature_store import FeatureStore, UnknownFeature, FeatureStoreUnavailable
 
 LOG = logging.getLogger('uvicorn.error')
 INPUT, OUTPUT = 'features', 'price_usd'
@@ -44,18 +46,21 @@ def fields(value, required, optional=()):
         bad('Invalid object fields')
 
 
-def parameters(obj):
+def parameters(obj, allow_feature_id=False):
     if 'parameters' in obj:
         p = obj['parameters']
         if not isinstance(p, dict) or any(type(v) not in (str, int, float, bool) or (type(v) is float and not math.isfinite(v)) for v in p.values()):
             bad('Invalid parameters')
         if p:
-            bad('No parameter extensions are supported')
+            if not allow_feature_id or set(p) != {'feature_id'}:
+                bad('Unsupported parameters')
+            if type(p['feature_id']) is not str or not re.fullmatch(r'[A-Za-z0-9_-]{1,128}', p['feature_id']):
+                bad('Invalid feature_id')
 
 
-def validate(payload):
+def validate(payload, allow_feature_id=False):
     fields(payload, ('inputs',), ('id', 'outputs', 'parameters'))
-    parameters(payload)
+    parameters(payload, allow_feature_id)
     if 'id' in payload and (type(payload['id']) is not str or len(payload['id']) > 256):
         bad('id must be a string of at most 256 characters')
     if 'id' in payload:
@@ -75,6 +80,8 @@ def validate(payload):
     if not isinstance(shape, list) or len(shape) != 2 or any(type(d) is not int for d in shape) or not 1 <= shape[0] <= MAX_BATCH or shape[1] != 8:
         bad(f'Expected shape [N, 8], 1 <= N <= {MAX_BATCH}')
     n = shape[0]
+    if payload.get('parameters', {}).get('feature_id') is not None and n != 1:
+        bad('feature_id requires a single input row')
     data = tensor['data']
     if not isinstance(data, list):
         bad('data must be an array')
@@ -142,6 +149,7 @@ def create_app(loader: Callable = HousingModel.load) -> FastAPI:
     version = os.getenv('MODEL_VERSION', '1')
     model_path = Path(os.getenv('MODEL_PATH', 'models/california-housing'))
     capacity = int(os.getenv('MAX_INFLIGHT', '16'))
+    feature_store = FeatureStore.from_env()
     if not name or '/' in name or not version or '/' in version or not 1 <= capacity <= 128:
         raise ValueError('Invalid service configuration')
 
@@ -166,7 +174,7 @@ def create_app(loader: Callable = HousingModel.load) -> FastAPI:
 
     @app.get('/v2')
     async def server_metadata():
-        return {'name': name, 'version': version, 'extensions': []}
+        return {'name': name, 'version': version, 'extensions': ['feature_store'] if feature_store else []}
 
     @app.get('/v2/health/live')
     async def live():
@@ -211,7 +219,18 @@ def create_app(loader: Callable = HousingModel.load) -> FastAPI:
         status = 200
         try:
             payload = await read_json(request)
-            rows = validate(payload)
+            rows = validate(payload, allow_feature_id=feature_store is not None)
+            feature_id = payload.get('parameters', {}).get('feature_id')
+            if feature_id is not None:
+                try:
+                    medinc = await run_in_threadpool(feature_store.lookup_medinc, feature_id)
+                except UnknownFeature:
+                    raise HTTPException(404, 'Unknown feature_id') from None
+                except FeatureStoreUnavailable:
+                    raise HTTPException(503, 'Feature store unavailable') from None
+                if not math.isfinite(medinc) or not -FP32_MAX <= medinc <= FP32_MAX:
+                    raise HTTPException(503, 'Invalid stored feature')
+                rows[0, 0] = medinc
             try:
                 prediction = await run_in_threadpool(model.predict_usd, rows)
             except ValueError:
