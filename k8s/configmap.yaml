@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: inference-config
+data:
+  MODEL_NAME: "california-housing"
+  MODEL_PATH: "/model-store/california-housing"

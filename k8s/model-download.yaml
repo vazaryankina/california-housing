@@ -1,0 +1,75 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: model-download
+spec:
+  backoffLimit: 2
+  activeDeadlineSeconds: 300
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: download
+          image: ghcr.io/vazaryankina/california-housing:1.1.0@sha256:59c7a34b6387ac4532cb583b1e5ba4870bb064bef05ff4136e49d98373cfcd25
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          volumeMounts:
+            - name: model-data
+              mountPath: /model-store
+          command: ["python", "-u", "-c"]
+          args:
+            - |
+              import os
+              import shutil
+              import tempfile
+              import urllib.request
+              from pathlib import Path
+              from app.model import HousingModel, REPO, REVISION, WEIGHTS_SHA256, sha256
+
+              root = Path('/model-store')
+              target = root / 'california-housing'
+              source = Path('/app/models/california-housing')
+              if target.exists():
+                  HousingModel.load(target)
+                  print('PASS: existing PVC model validated; download skipped')
+              else:
+                  with tempfile.TemporaryDirectory(prefix='.download-', dir=root) as tmp:
+                      bundle = Path(tmp) / 'bundle'
+                      bundle.mkdir(mode=0o755)
+                      weights = bundle / 'model.safetensors'
+                      url = f'https://huggingface.co/{REPO}/resolve/{REVISION}/model.safetensors'
+                      print('Downloading:', url)
+                      with urllib.request.urlopen(url, timeout=60) as response:
+                          data = response.read(2_000_001)
+                      if len(data) > 2_000_000:
+                          raise ValueError('Unexpected weights size')
+                      weights.write_bytes(data)
+                      if sha256(weights) != WEIGHTS_SHA256:
+                          raise ValueError('SHA-256 mismatch')
+                      for name in ('scaler.json', 'manifest.json', 'config.json', 'LICENSE', 'parity.json'):
+                          shutil.copyfile(source / name, bundle / name)
+                      for path in bundle.iterdir():
+                          path.chmod(0o644)
+                      bundle.chmod(0o755)
+                      model = HousingModel.load(bundle)
+                      print('Verified weights SHA-256:', sha256(weights))
+                      print('Smoke prediction:', model.predict_usd([[8.33,41,6.98,1.02,322,2.56,37.88,-122.23]]).tolist())
+                      os.rename(bundle, target)
+                  print('PASS: verified model published to', target)
+      volumes:
+        - name: model-data
+          persistentVolumeClaim:
+            claimName: inference-data

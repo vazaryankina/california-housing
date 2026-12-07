@@ -1,0 +1,118 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inference
+  labels:
+    app: inference
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app: inference
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: inference
+    spec:
+      automountServiceAccountToken: false
+      initContainers:
+        - name: wait-for-model
+          image: ghcr.io/vazaryankina/california-housing:1.1.0@sha256:59c7a34b6387ac4532cb583b1e5ba4870bb064bef05ff4136e49d98373cfcd25
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MODEL_PATH
+              valueFrom:
+                configMapKeyRef:
+                  name: inference-config
+                  key: MODEL_PATH
+          command: ["python", "-u", "-c"]
+          args:
+            - |
+              import os
+              import time
+              from pathlib import Path
+              path = Path(os.environ['MODEL_PATH'])
+              deadline = time.monotonic() + 360
+              while not all((path / name).is_file() for name in ('model.safetensors', 'scaler.json', 'manifest.json')):
+                  if time.monotonic() >= deadline:
+                      raise TimeoutError(f'Model files not available at {path}')
+                  time.sleep(2)
+              print('Model files available:', path)
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 64Mi
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: model-data
+              mountPath: /model-store
+              readOnly: true
+      containers:
+        - name: inference
+          image: ghcr.io/vazaryankina/california-housing:1.1.0@sha256:59c7a34b6387ac4532cb583b1e5ba4870bb064bef05ff4136e49d98373cfcd25
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MODEL_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: inference-config
+                  key: MODEL_NAME
+            - name: MODEL_PATH
+              valueFrom:
+                configMapKeyRef:
+                  name: inference-config
+                  key: MODEL_PATH
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "128Mi"
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
+          volumeMounts:
+            - name: model-data
+              mountPath: /model-store
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /v2/health/ready
+              port: http
+            initialDelaySeconds: 2
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /v2/health/live
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+      volumes:
+        - name: model-data
+          persistentVolumeClaim:
+            claimName: inference-data
+            readOnly: true
