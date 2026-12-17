@@ -1,0 +1,2 @@
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+inference   2/2     2            2           9d

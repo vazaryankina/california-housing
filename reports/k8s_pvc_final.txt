@@ -1,0 +1,5 @@
+PVC: pvc-a6a01269-25ef-439d-ab94-17673a213c09 UID: a6a01269-25ef-439d-ab94-17673a213c09
+Job UID: 4366b8db-5a5a-4dae-95c7-729d147f2fec succeeded: 1 completion: 2026-12-07T17:11:50Z
+inference-b6679bffd-4pw6c {"path": "/model-store/california-housing", "read_only": true, "weights_sha256": "9ba86a3eca5919bd6355f6ba81ce720fe507cf48eebcd77095da4d0e37ca0938", "scaler_sha256": "e7580b3c0bc0b2a23e2246e2940ce338f520c61d6b41244528b4f80a1bd75a70", "predictions": [420683.19, 331777.33]}
+inference-b6679bffd-rdcz2 {"path": "/model-store/california-housing", "read_only": true, "weights_sha256": "9ba86a3eca5919bd6355f6ba81ce720fe507cf48eebcd77095da4d0e37ca0938", "scaler_sha256": "e7580b3c0bc0b2a23e2246e2940ce338f520c61d6b41244528b4f80a1bd75a70", "predictions": [420683.19, 331777.33]}
+PASS: both replicas read the same model from the read-only PVC and perform inference

@@ -1,0 +1,8 @@
+Starting HPA inference load
+Workers: 16, batch: 256
+{
+  "successful_requests": 110027,
+  "rejected_503": 0,
+  "errors": 0,
+  "processed_rows": 28166912
+}

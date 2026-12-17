@@ -1,0 +1,4 @@
+label,clients,elapsed_seconds,attempts,valid_predictions,controlled_503,unexpected,success_percent,attempts_rps,successful_rps,p50_ms,p95_ms,p99_ms,health_ok,recovery_ok,stats_complete,passed
+clients-50,50,30.107,7837,7757,80,0,98.9792,260.31,257.65,110.548,606.863,1391.346,True,True,True,True
+clients-100,100,30.225,7666,7582,84,0,98.9043,253.63,250.85,249.433,1160.602,2597.755,True,True,True,True
+clients-200,200,30.525,6485,6301,184,0,97.1627,212.45,206.42,596.448,2932.181,5329.71,True,True,True,True

@@ -1,0 +1,24 @@
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/feature-db   1/1     1            1           4m5s
+deployment.apps/inference    2/2     2            2           3m28s
+
+NAME                              READY   STATUS      RESTARTS   AGE
+pod/feature-db-55cc6cd65d-6hhlr   1/1     Running     0          4m5s
+pod/inference-756d848f9-gffdk     1/1     Running     0          95s
+pod/inference-756d848f9-q8svv     1/1     Running     0          90s
+pod/model-download-rwpkl          0/1     Completed   0          5m9s
+pod/model-path-test-wl8v7         0/1     Completed   0          2m13s
+
+NAME                 TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/feature-db   ClusterIP   10.106.113.177   <none>        5432/TCP   4m5s
+service/inference    ClusterIP   10.103.61.181    <none>        8000/TCP   3m27s
+
+NAME                                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/inference-data   Bound    pvc-19204042-66e0-44eb-8da5-67f9e54f5a74   100Mi      RWO            standard       <unset>                 5m19s
+
+NAME                        STATUS     COMPLETIONS   DURATION   AGE
+job.batch/model-download    Complete   1/1           14s        5m9s
+job.batch/model-path-test   Complete   1/1           4s         2m13s
+
+NAME                                            REFERENCE              TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/inference   Deployment/inference   cpu: <unknown>/60%   2         3         2          3m27s

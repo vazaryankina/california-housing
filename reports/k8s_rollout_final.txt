@@ -1,0 +1,66 @@
+
+=== BASELINE ===
+deployment "inference" successfully rolled out
+inference-694ffc595-5q4tm MODEL_VERSION: ['1']
+inference-694ffc595-xc62t MODEL_VERSION: ['1']
+PASS: both replicas serve version 1
+inference-694ffc595-5q4tm MedInc: 3.0 prediction: 242808.1 reference: 242808.1
+inference-694ffc595-xc62t MedInc: 3.0 prediction: 242808.1 reference: 242808.1
+inference-694ffc595-5q4tm MedInc: 8.0 prediction: 411757.61 reference: 411757.61
+inference-694ffc595-xc62t MedInc: 8.0 prediction: 411757.61 reference: 411757.61
+PASS: same request, updated DB feature, changed prediction on both replicas
+Restored original MedInc: 3.0
+
+=== ROLLING UPDATE ===
+deployment.apps/inference image updated
+Waiting for deployment spec update to be observed...
+Waiting for deployment spec update to be observed...
+Waiting for deployment "inference" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "inference" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "inference" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "inference" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "inference" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "inference" rollout to finish: 1 old replicas are pending termination...
+deployment "inference" successfully rolled out
+inference-798f568469-h9c9g MODEL_VERSION: ['2']
+inference-798f568469-j97bf MODEL_VERSION: ['2']
+PASS: both replicas serve version 2
+inference-798f568469-h9c9g MedInc: 3.0 prediction: 242808.1 reference: 242808.1
+inference-798f568469-j97bf MedInc: 3.0 prediction: 242808.1 reference: 242808.1
+inference-798f568469-h9c9g MedInc: 8.0 prediction: 411757.61 reference: 411757.61
+inference-798f568469-j97bf MedInc: 8.0 prediction: 411757.61 reference: 411757.61
+PASS: same request, updated DB feature, changed prediction on both replicas
+Restored original MedInc: 3.0
+PASS: rolling update completed
+
+=== ROLLBACK ===
+deployment.apps/inference rolled back
+Waiting for deployment spec update to be observed...
+Waiting for deployment "inference" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "inference" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "inference" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "inference" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "inference" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "inference" rollout to finish: 1 old replicas are pending termination...
+deployment "inference" successfully rolled out
+inference-694ffc595-ctb44 MODEL_VERSION: ['1']
+inference-694ffc595-sqzcg MODEL_VERSION: ['1']
+PASS: both replicas serve version 1
+inference-694ffc595-ctb44 MedInc: 3.0 prediction: 242808.1 reference: 242808.1
+inference-694ffc595-sqzcg MedInc: 3.0 prediction: 242808.1 reference: 242808.1
+inference-694ffc595-ctb44 MedInc: 8.0 prediction: 411757.61 reference: 411757.61
+inference-694ffc595-sqzcg MedInc: 8.0 prediction: 411757.61 reference: 411757.61
+PASS: same request, updated DB feature, changed prediction on both replicas
+Restored original MedInc: 3.0
+PASS: rollback completed
+deployment.apps/inference 
+REVISION  CHANGE-CAUSE
+10        <none>
+11        <none>
+12        <none>
+13        <none>
+15        <none>
+16        <none>
+
+PASS: PVC and Job preserved
+PASS: complete version transition 1 -> 2 -> 1

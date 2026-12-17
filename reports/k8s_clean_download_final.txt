@@ -1,0 +1,4 @@
+Downloading: https://huggingface.co/shalev396/california-housing/resolve/3b04cdba5f8f9433bb135dfc3be2ef5c64ff5179/model.safetensors
+Verified weights SHA-256: 9ba86a3eca5919bd6355f6ba81ce720fe507cf48eebcd77095da4d0e37ca0938
+Smoke prediction: [[420682.76]]
+PASS: verified model published to /model-store/california-housing

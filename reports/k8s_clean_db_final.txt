@@ -1,0 +1,6 @@
+inference-565dff6b89-7tdhx MedInc: 3.0 prediction: 242808.1 reference: 242808.1
+inference-565dff6b89-wsfcd MedInc: 3.0 prediction: 242808.1 reference: 242808.1
+inference-565dff6b89-7tdhx MedInc: 8.0 prediction: 411757.61 reference: 411757.61
+inference-565dff6b89-wsfcd MedInc: 8.0 prediction: 411757.61 reference: 411757.61
+PASS: same request, updated DB feature, changed prediction on both replicas
+Restored original MedInc: 3.0

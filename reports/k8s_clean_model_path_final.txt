@@ -1,0 +1,12 @@
+Checking pod: inference-756d848f9-gffdk
+MODEL_PATH: /model-store/california-housing-alt
+Read-only PVC: PASS
+Weights SHA-256: 9ba86a3eca5919bd6355f6ba81ce720fe507cf48eebcd77095da4d0e37ca0938
+Predictions: [420683.19, 331777.33]
+ALTERNATIVE MODEL_PATH: PASS
+Checking pod: inference-756d848f9-q8svv
+MODEL_PATH: /model-store/california-housing-alt
+Read-only PVC: PASS
+Weights SHA-256: 9ba86a3eca5919bd6355f6ba81ce720fe507cf48eebcd77095da4d0e37ca0938
+Predictions: [420683.19, 331777.33]
+ALTERNATIVE MODEL_PATH: PASS
