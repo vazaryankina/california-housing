@@ -53,7 +53,7 @@ inference-694ffc595-sqzcg MedInc: 8.0 prediction: 411757.61 reference: 411757.61
 PASS: same request, updated DB feature, changed prediction on both replicas
 Restored original MedInc: 3.0
 PASS: rollback completed
-deployment.apps/inference 
+deployment.apps/inference
 REVISION  CHANGE-CAUSE
 10        <none>
 11        <none>

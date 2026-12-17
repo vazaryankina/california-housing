@@ -1,5 +1,0 @@
-label,clients,elapsed_seconds,attempts,valid_predictions,controlled_503,unexpected,success_percent,attempts_rps,successful_rps,p50_ms,p95_ms,p99_ms,health_ok,recovery_ok,stats_complete,passed
-clients-1,1,30.004,9136,9136,0,0,100.0,304.49,304.49,2.428,7.132,15.437,True,True,True,True
-clients-5,5,30.005,27833,27833,0,0,100.0,927.61,927.61,4.609,9.881,14.852,True,True,True,True
-clients-10,10,30.007,16742,16742,0,0,100.0,557.93,557.93,9.597,53.429,157.874,True,True,True,True
-clients-25,25,30.113,10644,10625,18,1,99.8215,353.47,352.84,41.419,218.223,391.797,True,True,True,False

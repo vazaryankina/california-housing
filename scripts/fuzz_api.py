@@ -122,7 +122,7 @@ def main():
     parser.add_argument('--seed',type=int,default=42)
     parser.add_argument('--rounds',type=int,choices=range(1,1001),default=500,metavar='1..1000')
     parser.add_argument('--model-path',default='models/california-housing')
-    parser.add_argument('--report',default='reports/fuzz_report.json')
+    parser.add_argument('--report',default='reports/fuzz/fuzz_report.json')
     args=parser.parse_args()
     result=run(HousingModel.load(args.model_path),args.port,args.seed,args.rounds)
     result['counts'].setdefault('failed',0)

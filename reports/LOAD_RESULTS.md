@@ -91,10 +91,10 @@ Batch inference позволяет эффективнее использоват
 
 ### Исходные результаты
 
-- [Ступенчатая нагрузка](load_final_v1.3.0.json)
-- [Повторный тест: 25 клиентов](load_final_v1.3.0_retry25.json)
-- [Высокая нагрузка: 50–200 клиентов](load_final_v1.3.0_high.json)
-- [Batch inference](batch_final_v1.3.0.json)
+- [Ступенчатая нагрузка](load/load_final_v1.3.0.json)
+- [Повторный тест: 25 клиентов](load/load_final_v1.3.0_retry25.json)
+- [Высокая нагрузка: 50–200 клиентов](load/load_final_v1.3.0_high.json)
+- [Batch inference](load/batch_final_v1.3.0.json)
 
 Для каждой серии также сохранены результаты в формате CSV.
 

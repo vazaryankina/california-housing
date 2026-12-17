@@ -75,7 +75,7 @@ ConfigMap `inference-config`.
 и работоспособность сервиса, но не исключает независимо
 возможность обращения к исходному каталогу.
 
-Результаты: [k8s_clean_model_path_final.txt](k8s_clean_model_path_final.txt).
+Результаты: [k8s_clean_model_path_final.txt](kubernetes/k8s_clean_model_path_final.txt).
 
 ## Хранение и загрузка модели
 
@@ -101,7 +101,7 @@ Init-контейнер ожидает появления необходимых
 
 `9ba86a3eca5919bd6355f6ba81ce720fe507cf48eebcd77095da4d0e37ca0938`
 
-Результаты: [k8s_pvc_final.txt](k8s_pvc_final.txt).
+Результаты: [k8s_pvc_final.txt](kubernetes/k8s_pvc_final.txt).
 
 ## Health checks и восстановление
 
@@ -143,7 +143,7 @@ liveness endpoint не проводился.
 PVC и Job загрузки модели остались неизменными.
 После завершения эксперимента восстановлен образ 1.3.0.
 
-Результаты: [k8s_rollout_final.txt](k8s_rollout_final.txt).
+Результаты: [k8s_rollout_final.txt](kubernetes/k8s_rollout_final.txt).
 
 ## Горизонтальное автомасштабирование
 
@@ -184,10 +184,10 @@ Deployment с образом 1.3.0.
 
 Результаты:
 
-- [Генератор нагрузки](k8s_hpa_load_final.txt)
-- [Изменение количества реплик](k8s_hpa_watch_final.txt)
-- [Состояние и события HPA](k8s_hpa_describe_final.txt)
-- [Итоговое состояние Deployment](k8s_hpa_deployment_final.txt)
+- [Генератор нагрузки](kubernetes/k8s_hpa_load_final.txt)
+- [Изменение количества реплик](kubernetes/k8s_hpa_watch_final.txt)
+- [Состояние и события HPA](kubernetes/k8s_hpa_describe_final.txt)
+- [Итоговое состояние Deployment](kubernetes/k8s_hpa_deployment_final.txt)
 
 ## Feature DB
 
@@ -217,7 +217,7 @@ inference-запрос с feature_id housing-001 при двух
 Secret, содержащим случайно сгенерированные
 имя пользователя и пароль.
 
-Результаты: [k8s_clean_db_final.txt](k8s_clean_db_final.txt).
+Результаты: [k8s_clean_db_final.txt](kubernetes/k8s_clean_db_final.txt).
 
 ## Воспроизводимость развёртывания
 
@@ -252,10 +252,10 @@ namespace mlops-dev.
 
 Результаты:
 
-- [Загрузка модели](k8s_clean_download_final.txt)
-- [Проверка PVC](k8s_clean_pvc_final.txt)
-- [Проверка Feature DB](k8s_clean_db_final.txt)
-- [Состояние ресурсов](k8s_clean_resources_final.txt)
+- [Загрузка модели](kubernetes/k8s_clean_download_final.txt)
+- [Проверка PVC](kubernetes/k8s_clean_pvc_final.txt)
+- [Проверка Feature DB](kubernetes/k8s_clean_db_final.txt)
+- [Состояние ресурсов](kubernetes/k8s_clean_resources_final.txt)
 
 ## Итоги
 
@@ -274,7 +274,7 @@ namespace mlops-dev.
 | Чистое развёртывание | Новый namespace и PVC |
 
 Все 86 автоматических тестов приложения пройдены.
-Результаты сохранены в [pytest_final.txt](pytest_final.txt).
+Результаты сохранены в [pytest_final.txt](tests/pytest_final.txt).
 
 ## Ограничения
 

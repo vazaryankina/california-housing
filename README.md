@@ -289,11 +289,11 @@ soak test.
 
 - [Нагрузочное тестирование](reports/LOAD_RESULTS.md)
 - [Тестирование Kubernetes](reports/K8S_RESULTS.md)
-- [Unit-тесты](reports/pytest_final.txt)
-- [Fuzzing: seed 42](reports/fuzz_final_v1.3.0_seed42.json)
-- [Fuzzing: seed 1024](reports/fuzz_final_v1.3.0_seed1024.json)
-- [SBOM: amd64](reports/sbom_v1.3.0_amd64.spdx.json)
-- [SBOM: arm64](reports/sbom_v1.3.0_arm64.spdx.json)
+- [Unit-тесты](reports/tests/pytest_final.txt)
+- [Fuzzing: seed 42](reports/fuzz/fuzz_final_v1.3.0_seed42.json)
+- [Fuzzing: seed 1024](reports/fuzz/fuzz_final_v1.3.0_seed1024.json)
+- [SBOM: amd64](reports/sbom/sbom_v1.3.0_amd64.spdx.json)
+- [SBOM: arm64](reports/sbom/sbom_v1.3.0_arm64.spdx.json)
 
 Конфигурация для проверочного скрипта курса:
 [`check.yaml`](check.yaml).
@@ -303,6 +303,7 @@ soak test.
 ```text
 .
 ├── app/                 # API и вычислительное ядро
+├── docs/                # История разработки
 ├── examples/            # Примеры inference-запросов
 ├── k8s/                 # Kubernetes-манифесты
 ├── models/              # Артефакты модели
@@ -314,8 +315,7 @@ soak test.
 └── check.yaml
 ```
 
-Документы `STAGE*.md` содержат описание отдельных этапов
-разработки проекта.
+История разработки сохранена в [`docs/development/`](docs/development/).
 
 ## Примечания
 

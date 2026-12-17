@@ -28,3 +28,5 @@ inference   Deployment/inference   cpu: 3%/60%     2         3         2        
 inference   Deployment/inference   cpu: 1%/60%     2         3         2          9d
 inference   Deployment/inference   cpu: 2%/60%     2         3         2          9d
 inference   Deployment/inference   cpu: 4%/60%     2         3         2          9d
+inference   Deployment/inference   cpu: 6%/60%     2         3         2          9d
+inference   Deployment/inference   cpu: 3%/60%     2         3         2          9d

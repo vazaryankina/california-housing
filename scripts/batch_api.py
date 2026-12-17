@@ -123,7 +123,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--batches', nargs='+', type=int, choices=BATCHES, default=list(BATCHES))
     parser.add_argument('--seconds', type=int, default=30)
-    parser.add_argument('--report', type=Path, default=Path('reports/load_batches.json'))
+    parser.add_argument('--report', type=Path, default=Path('reports/load/load_batches.json'))
     args = parser.parse_args()
     if not 1<=args.seconds<=60 or not 1<=len(args.batches)<=5: parser.error('Use 1–60 seconds and 1–5 batch stages')
     raise SystemExit(asyncio.run(run(args)))

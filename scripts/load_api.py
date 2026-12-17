@@ -165,7 +165,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--clients',nargs='+',type=int,default=[1,5,10,25,50,100,200])
     parser.add_argument('--seconds',type=int,default=60)
-    parser.add_argument('--report',type=Path,default=Path('reports/load_steps.json'))
+    parser.add_argument('--report',type=Path,default=Path('reports/load/load_steps.json'))
     args=parser.parse_args()
     if not 1<=args.seconds<=60 or not 1<=len(args.clients)<=7 or any(not 1<=c<=200 for c in args.clients): parser.error('Use 1–60 seconds, 1–7 stages and 1–200 local clients')
     raise SystemExit(asyncio.run(main(args)))

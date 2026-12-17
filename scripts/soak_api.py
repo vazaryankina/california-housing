@@ -28,7 +28,7 @@ async def run(seconds: int, report: Path) -> int:
 def cli():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--seconds', type=int, choices=[60, 600, 1800], default=1800)
-    parser.add_argument('--report', type=Path, default=Path('reports/load_soak_30min.json'))
+    parser.add_argument('--report', type=Path, default=Path('reports/load/load_soak_30min.json'))
     args = parser.parse_args()
     return asyncio.run(run(args.seconds, args.report))
 

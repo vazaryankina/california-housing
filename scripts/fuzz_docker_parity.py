@@ -88,7 +88,7 @@ def main():
     p.add_argument("--port", type=int, default=8001)
     p.add_argument("--seed", type=int, default=1024)
     p.add_argument("--rounds", type=int, choices=range(1,1001), default=1000, metavar="1..1000")
-    p.add_argument("--report", default="reports/fuzz_same_runtime_seed1024.json")
+    p.add_argument("--report", default="reports/fuzz/fuzz_same_runtime_seed1024.json")
     args = p.parse_args()
     info = json.loads(subprocess.check_output(["docker", "inspect", args.container], text=True))[0]
     if not info["State"]["Running"]:
